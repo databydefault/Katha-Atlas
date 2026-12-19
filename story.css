@@ -236,3 +236,37 @@ html body .stories-section .empty-state{color:#596c78 !important}
 @media(max-width:650px){
   .topbar{background:rgba(247,243,230,.62) !important}
 }
+
+
+/* Separate the navigation band from the celestial hero artwork */
+html body .topbar{
+  position:relative !important;
+  top:auto;
+  left:auto;
+  right:auto;
+  height:76px;
+  background:#f7f3e6 !important;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  border-bottom:1px solid rgba(38,66,88,.18);
+  box-shadow:0 2px 12px rgba(32,52,66,.045);
+}
+html body .hero{
+  height:calc(100svh - 76px);
+  min-height:680px;
+  max-height:904px;
+  padding-top:90px;
+  background-position:center center;
+}
+@media(max-width:650px){
+  html body .topbar{
+    height:68px;
+    background:#f7f3e6 !important;
+  }
+  html body .hero{
+    height:calc(100svh - 68px);
+    min-height:632px;
+    padding-top:82px;
+    background-position:54% center;
+  }
+}

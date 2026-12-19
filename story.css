@@ -176,3 +176,63 @@ html[data-theme="night"]{color-scheme:dark;--bg:#101916;--panel:#17231f;--panel-
   .interlude{background:linear-gradient(180deg,#f6f1e3,#eee7d5)}
   .stories-section{background:#eee8d8}
 }
+
+
+/* KATHA visual consistency pass — ensure parchment sections render in both modes */
+html body .interlude{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(193,177,139,.16),transparent 56%),
+    linear-gradient(180deg,#f6f1e3 0%,#eee7d5 100%) !important;
+  color:#243c50 !important;
+  border-top:1px solid rgba(67,91,108,.22);
+  border-bottom:1px solid rgba(67,91,108,.22);
+}
+html body .interlude .eyebrow{color:#58778c !important}
+html body .interlude blockquote{color:#203d55 !important}
+html body .interlude>span{color:#71818a !important}
+
+html body .stories-section{
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(193,177,139,.12),transparent 38%),
+    #eee8d8 !important;
+  color:#243c50 !important;
+}
+html body .stories-section .stories-head h2{color:#203d55 !important}
+html body .stories-section .stories-head h2 em{color:#55788e !important}
+html body .stories-section .stories-head>p{color:#596c78 !important}
+html body .stories-section .journey-index,
+html body .stories-section .eyebrow{color:#58778c !important}
+html body .stories-section .filters{border-color:rgba(65,91,110,.34)}
+html body .stories-section .filters label,
+html body .stories-section .filters #resultCount{color:#71818a !important}
+html body .stories-section .filters select{color:#243c50 !important}
+html body .stories-section .filters option{color:#243c50;background:#f8f5e9}
+html body .stories-section .archive-card{background:#f8f5e9;border-color:#b5c0bd}
+html body .stories-section .archive-meta,
+html body .stories-section .archive-body a{color:#45657d !important}
+html body .stories-section .archive-body h3{color:#243c50 !important}
+html body .stories-section .archive-body p{color:#596c78 !important}
+html body .stories-section .empty-state{color:#596c78 !important}
+
+/* Keep the celestial engraving visible behind the navigation */
+.topbar{
+  background:rgba(247,243,230,.48) !important;
+  -webkit-backdrop-filter:blur(7px) saturate(108%);
+  backdrop-filter:blur(7px) saturate(108%);
+  border-bottom:1px solid rgba(38,66,88,.18);
+  box-shadow:0 3px 16px rgba(32,52,66,.035);
+}
+.topbar .brand,.topbar .main-nav a,.topbar .nav-join,.topbar .theme-toggle{
+  text-shadow:0 1px 5px rgba(247,243,230,.65);
+}
+.topbar .theme-toggle{background:rgba(255,253,246,.35)}
+
+/* Keep the hero headline crisp; browser text selection should not look like a purple label */
+.hero h1{color:#203d55}
+.hero h1::selection,.hero h1 em::selection{
+  color:#203d55;
+  background:rgba(85,120,142,.22);
+}
+@media(max-width:650px){
+  .topbar{background:rgba(247,243,230,.62) !important}
+}

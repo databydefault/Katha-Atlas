@@ -120,3 +120,59 @@ html[data-theme="night"]{color-scheme:dark;--bg:#101916;--panel:#17231f;--panel-
   font-weight:400;
 }
 .intro-stats span,.intro-stats small{color:#71818a}
+
+
+/* KATHA interlude + collection — keep the parchment atlas palette in both themes */
+.interlude,
+.stories-section{
+  --bg:#f4efdf;
+  --panel:#eee8d8;
+  --panel-2:#e3e9e8;
+  --ink:#243c50;
+  --muted:#596c78;
+  --soft:#7c8990;
+  --line:#aab8bb;
+  --accent:#45657d;
+  --accent-2:#718b9a;
+  --thread:#9a644f;
+  --land:#dce5e3;
+  --seen:#b7c8c7;
+  --card:#f8f5e9;
+  --shadow:#25394a18;
+  color:var(--ink);
+}
+.interlude{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(193,177,139,.17),transparent 56%),
+    linear-gradient(180deg,#f6f1e3 0%,#eee7d5 100%);
+  border-top:1px solid rgba(67,91,108,.22);
+  border-bottom:1px solid rgba(67,91,108,.22);
+}
+.interlude .eyebrow{color:#58778c}
+.interlude blockquote{color:#203d55}
+.interlude blockquote:first-letter{color:#55788e}
+.interlude>span{color:#71818a}
+.stories-section{
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(193,177,139,.12),transparent 38%),
+    #eee8d8;
+}
+.stories-head .journey-index{color:#58778c}
+.stories-head .journey-index span{color:#84929a}
+.stories-head .eyebrow{color:#58778c}
+.stories-head h2{color:#203d55}
+.stories-head h2 em{color:#55788e}
+.stories-head>p{color:#596c78}
+.filters{border-color:rgba(65,91,110,.34)}
+.filters label,.filters #resultCount{color:#71818a}
+.filters select{color:#243c50}
+.filters option{color:#243c50;background:#f8f5e9}
+.archive-card{background:#f8f5e9;border-color:#b5c0bd}
+.archive-meta,.archive-body a{color:#45657d}
+.archive-body h3{color:#243c50}
+.archive-body p{color:#596c78}
+.empty-state{color:#596c78}
+@media(max-width:650px){
+  .interlude{background:linear-gradient(180deg,#f6f1e3,#eee7d5)}
+  .stories-section{background:#eee8d8}
+}

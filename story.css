@@ -92,3 +92,31 @@ html[data-theme="night"]{color-scheme:dark;--bg:#101916;--panel:#17231f;--panel-
   }
   .hero{padding-top:120px}
 }
+
+
+/* KATHA IDEA section — parchment treatment to match the illustrated landing */
+.intro{
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(193,177,139,.14),transparent 38%),
+    linear-gradient(135deg,#f6f1e3 0%,#eee7d5 100%);
+  color:#243c50;
+  border-top:1px solid rgba(67,91,108,.22);
+  border-bottom:1px solid rgba(67,91,108,.22);
+}
+.intro-index,.intro-copy .eyebrow{color:#58778c}
+.intro-index span{color:#84929a}
+.intro h2{
+  color:#203d55;
+  font-family:"Instrument Serif",Georgia,serif;
+  font-weight:400;
+  letter-spacing:-.035em;
+}
+.intro h2 em{color:#55788e;font-style:italic}
+.intro-copy>p:last-child{color:#596c78}
+.intro-stats{border-top:1px solid rgba(65,91,110,.34)}
+.intro-stats strong{
+  color:#294d6b;
+  font-family:"Instrument Serif",Georgia,serif;
+  font-weight:400;
+}
+.intro-stats span,.intro-stats small{color:#71818a}

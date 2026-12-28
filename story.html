@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eee5d1">
-  <meta name="description" content="Katha: folklore stories carried across borders, told by people from around the world.">
-  <title>Katha: Stories have no borders</title>
+  <meta name="description" content="Katha — folklore stories carried across borders, told by people from around the world.">
+  <title>Katha — Stories have no borders</title>
   <link rel="preload" as="image" href="katha-celestial-parchment.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,7 @@
     </nav>
     <div class="top-actions">
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to paper theme"><span class="theme-dot"></span><span id="themeLabel">NIGHT</span></button>
+      <a class="nav-join" href="#join">SHARE A STORY <span>↗</span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
   </header>
@@ -52,30 +53,31 @@
     </section>
 
     <section class="intro" id="about">
-      <div class="intro-index">01 <span>· THE IDEA</span></div>
+      <div class="intro-index">01 <span>— THE IDEA</span></div>
       <div class="intro-copy">
         <p class="eyebrow">A SHARED HUMAN INHERITANCE</p>
         <h2>Every culture has a story.<br><em>Every story finds a listener.</em></h2>
         <p>Katha brings together folklore shared by members of the international community. Each gathering adds another voice, another place and another thread to a growing story of cultural connection.</p>
       </div>
       <div class="intro-stats">
-        <div><strong id="countryCount">16</strong><span>COUNTRIES</span></div>
-        <div><strong id="storyCount">16</strong><span>STORIES</span></div>
-        <div><strong id="sessionCount">16</strong><span>GATHERINGS</span></div>
+        <div><strong id="countryCount">03</strong><span>COUNTRIES*</span></div>
+        <div><strong id="storyCount">03</strong><span>STORIES*</span></div>
+        <div><strong id="sessionCount">03</strong><span>GATHERINGS*</span></div>
+        <small>*Illustrative sample content</small>
       </div>
     </section>
 
     <section class="journey-section" id="journey">
       <div class="journey-intro">
-        <div class="journey-index">02 <span>· THE JOURNEY</span></div>
+        <div class="journey-index">02 <span>— THE JOURNEY</span></div>
         <p class="eyebrow">A THREAD ACROSS THE WORLD</p>
         <h2>One gathering.<br><em>Many points of view.</em></h2>
-        <p class="journey-deck">As you move through each story, the map follows. Every stop adds a knot to the thread: a country, a storyteller, a piece of shared memory.</p>
+        <p class="journey-deck">As you move through each story, the map follows. Every stop adds a knot to the thread — a country, a storyteller, a piece of shared memory.</p>
       </div>
 
       <div class="story-map-layout">
         <aside class="map-stage" aria-label="Interactive world map showing the story route">
-          <div class="map-topline"><span>THE KNOWN WORLD · INTERACTIVE ATLAS</span><span id="mapCounter">00 / 16</span></div>
+          <div class="map-topline"><span>THE KNOWN WORLD · INTERACTIVE ATLAS</span><span id="mapCounter">00 / 03</span></div>
           <div class="map-tools" aria-label="Map controls">
             <label class="sr-only" for="countrySearch">Find a country</label>
             <input id="countrySearch" type="search" list="countryOptions" placeholder="Find a country…" autocomplete="off">
@@ -91,7 +93,6 @@
           <div class="map-hud" id="hud" aria-live="polite"><strong>The known world awaits.</strong><span>Hover over a country, or select one to explore.</span></div>
           <div class="map-tooltip" id="mapTooltip" role="status" aria-live="polite"></div>
           <nav class="map-dots" id="dots" aria-label="Jump to a story"></nav>
-          <button type="button" class="replay-finale" id="replayFinale" hidden>↻ REPLAY</button>
           <div class="map-legend"><span><i class="legend-seen"></i> VISITED</span><span><i class="legend-active"></i> CURRENT STORY</span></div>
         </aside>
 
@@ -107,30 +108,25 @@
 
     <section class="stories-section" id="stories">
       <div class="stories-head">
-        <div><div class="journey-index">03 <span>· THE COLLECTION</span></div><p class="eyebrow">EXPLORE THE ARCHIVE</p><h2>Stories from<br><em>somewhere.</em></h2></div>
+        <div><div class="journey-index">03 <span>— THE COLLECTION</span></div><p class="eyebrow">EXPLORE THE ARCHIVE</p><h2>Stories from<br><em>somewhere.</em></h2></div>
         <p>Browse the stories shared so far. Filter by country or theme and find a tale you want to follow.</p>
       </div>
       <div class="filters">
         <label>COUNTRY <select id="countryFilter"><option value="all">All countries</option></select></label>
         <label>THEME <select id="themeFilter"><option value="all">All themes</option></select></label>
-        <span id="resultCount">16 STORIES</span>
+        <span id="resultCount">03 STORIES</span>
       </div>
       <div class="story-grid" id="storyGrid"></div>
       <p class="empty-state" id="emptyState" hidden>No stories in this combination yet. Try another filter.</p>
     </section>
 
     <section class="join-section" id="join">
-      <div class="join-kicker">04 · THE NEXT KNOT</div>
+      <div class="join-kicker">04 — THE NEXT KNOT</div>
       <div class="join-main"><p class="eyebrow">THE THREAD IS STILL GROWING</p><h2>What story<br>will <em>you bring?</em></h2></div>
-      <div class="join-side"><p>Folklore lives when it is shared. Bring a story from your country, your family or your own memory to the next gathering.</p></div>
+      <div class="join-side"><p>Folklore lives when it is shared. Bring a story from your country, your family or your own memory to the next gathering.</p><a href="mailto:hello@katha.example?subject=Sharing%20a%20story%20with%20Katha" class="join-link"><span>↗</span> SHARE YOUR STORY</a></div>
       <footer><a href="#top" class="footer-brand">✳ KATHA</a><span>STORIES HAVE NO BORDERS.</span><span>© KATHA · 2026</span></footer>
     </section>
   </main>
-
-  <dialog class="photo-viewer" id="photoViewer" aria-label="Session photo">
-    <figure><img alt=""><figcaption></figcaption></figure>
-    <button type="button">CLOSE ✕</button>
-  </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>

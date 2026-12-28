@@ -14,7 +14,7 @@ html[data-theme="night"]{color-scheme:dark;--bg:#101916;--panel:#17231f;--panel-
 @media(max-width:650px){.topbar{height:65px;padding:0 6vw}.main-nav{display:none;position:absolute;top:65px;left:0;right:0;padding:22px 6vw;background:var(--panel);flex-direction:column;gap:20px;margin:0}.main-nav.open{display:flex}.top-actions{gap:12px}.nav-join{display:none}.menu-toggle{display:block}.brand{font-size:14px}.hero{min-height:700px;height:92svh;padding:110px 8vw 80px}.hero-title-row{display:block}.hero h1{font-size:clamp(65px,15vw,100px)}.hero-mark{position:absolute;right:-12px;bottom:-175px;width:145px;min-width:0}.morph-word{height:90px;font-size:42px}.morph-caption{font-size:7px}.hero-summary{max-width:340px;margin-top:30px}.edition{display:none}.hero-bottom{left:8vw;right:8vw;font-size:7px}.orbit-one{right:-300px}.orbit-two{right:-250px}.intro{padding:85px 8vw;display:block}.intro-copy{margin-top:32px}.intro h2,.journey-intro h2,.stories-head h2{font-size:48px}.intro-stats{gap:35px;flex-wrap:wrap;margin-top:42px}.intro-stats strong{font-size:34px}.intro-stats small{position:static;width:100%}.journey-section{padding:80px 0 65px}.journey-intro{display:block;padding:0 8vw 40px}.journey-intro .eyebrow{margin-top:32px}.journey-deck{margin-top:22px}.story-map-layout{padding:0 5vw}.map-stage{height:42vh;min-height:300px}.map-hud{left:15px;bottom:45px}.map-topline{left:15px;right:15px;top:14px}.map-legend{left:15px;bottom:15px;font-size:7px}.map-dots{right:10px}.story-steps{display:block}.step{min-height:70vh;padding:25px 0}.inner{padding:25px 5px}.interlude{padding:85px 8vw}.stories-section{padding:85px 8vw}.stories-head{display:block}.stories-head>p{margin-top:25px}.filters{gap:15px;flex-wrap:wrap;margin-top:40px}.filters label{width:calc(50% - 8px);justify-content:space-between}.filters #resultCount{width:100%;margin:5px 0 0}.story-grid{grid-template-columns:1fr}.archive-image{height:220px}.join-section{padding:80px 8vw 20px;display:block}.join-kicker{margin-bottom:35px}.join-main h2{font-size:65px}.join-side{margin-top:35px}.join-section footer{margin-top:70px;gap:12px;font-size:7px}.footer-brand{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.inner{opacity:1;transform:none}}
 
-/* KATHA interactive atlas - parchment and blue engraving */
+/* KATHA interactive atlas — parchment and blue engraving */
 .journey-section{background:#f1eddf;color:#243c50}
 .journey-section .eyebrow,.journey-section .journey-index{color:#58778c}
 .journey-section .journey-index span,.journey-section .journey-deck{color:#6d7e85}
@@ -94,7 +94,7 @@ html[data-theme="night"]{color-scheme:dark;--bg:#101916;--panel:#17231f;--panel-
 }
 
 
-/* KATHA IDEA section - parchment treatment to match the illustrated landing */
+/* KATHA IDEA section — parchment treatment to match the illustrated landing */
 .intro{
   background:
     radial-gradient(ellipse at 78% 18%,rgba(193,177,139,.14),transparent 38%),
@@ -122,7 +122,7 @@ html[data-theme="night"]{color-scheme:dark;--bg:#101916;--panel:#17231f;--panel-
 .intro-stats span,.intro-stats small{color:#71818a}
 
 
-/* KATHA interlude + collection - keep the parchment atlas palette in both themes */
+/* KATHA interlude + collection — keep the parchment atlas palette in both themes */
 .interlude,
 .stories-section{
   --bg:#f4efdf;
@@ -178,7 +178,7 @@ html[data-theme="night"]{color-scheme:dark;--bg:#101916;--panel:#17231f;--panel-
 }
 
 
-/* KATHA visual consistency pass - ensure parchment sections render in both modes */
+/* KATHA visual consistency pass — ensure parchment sections render in both modes */
 html body .interlude{
   background:
     radial-gradient(ellipse at 50% 0%,rgba(193,177,139,.16),transparent 56%),
@@ -269,62 +269,4 @@ html body .hero{
     padding-top:82px;
     background-position:54% center;
   }
-}
-
-.map-hud a{color:inherit;pointer-events:auto}
-.map-hud{pointer-events:auto;max-height:38%;overflow:auto}
-
-/* 16 pins: label only the current one, and keep it the same size at every zoom */
-.pin text{display:none}
-.pin.current text{display:inline}
-@media (max-width:700px){.map-hud strong{font-size:13px}.map-hud span{display:none}.map-hud span:has(a){display:block}}
-
-/* finale fireworks */
-#map .fireworks{pointer-events:none}
-#map .fireworks line{stroke-width:2;stroke-linecap:round}
-.replay-finale{position:absolute;right:16px;bottom:13px;z-index:3;padding:6px 10px;font:9px "DM Mono",monospace;letter-spacing:.12em;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:3px;cursor:pointer}
-.replay-finale[hidden]{display:none}
-
-/* readability: dark ink and larger type on the cream background */
-.journey-section .step .inner>p:not([class]){font-size:16px!important;line-height:1.7;color:#2b3f4a!important}
-.journey-section .step .places{font-size:17px;font-weight:600;color:#203f57!important;margin:14px 0 4px}
-.journey-section .step .places .flags{font-size:24px;margin-right:6px}
-.journey-section .step h2{font-size:clamp(34px,3.6vw,52px);margin-top:6px}
-.journey-section .step h1 em,.journey-section .step h2 em{color:#865411}
-.journey-section .step .kicker,.journey-section .step .knot,.journey-section .step .scroll,.journey-section .step .scroll a{font-size:12px;color:#7a4b0d}
-.journey-section .step .meta,.journey-section .step .story-byline div span{font-size:12px;color:#4a5d67}
-.journey-section .step .story-byline div strong{font-size:14px;color:#203f57}
-.journey-section .map-topline,.journey-section .map-legend,.journey-section .map-hud span{font-size:12px;color:#4a5d67}
-.journey-section .map-topline span:last-child{color:#7a4b0d}
-.intro .eyebrow,.intro-index,.intro-stats span,.journey-intro .eyebrow,.journey-index,.stories-section .eyebrow,.filters label,.filters #resultCount,.archive-card .archive-meta,.archive-card .archive-body a{font-size:12px!important;color:#4a5d67!important}
-.archive-card .archive-body p{font-size:14px!important;line-height:1.6;color:#2b3f4a!important}
-@media(max-width:650px){.journey-section .map-topline{font-size:9px}.journey-section .step h2{font-size:34px}}
-
-/* session photos */
-.session-photo,.archive-image{display:block;width:100%;padding:0;border:0;background:var(--line);cursor:zoom-in;overflow:hidden}
-.session-photo{aspect-ratio:3/2;max-height:36vh;border-radius:4px;margin:14px 0}
-.archive-image{height:auto;aspect-ratio:3/2}
-.session-photo img,.archive-image img{display:block;width:100%;height:100%;object-fit:cover}
-.photo-viewer{border:0;padding:14px;background:#101916;color:#f2eee5;border-radius:6px;max-width:94vw;max-height:94vh}
-.photo-viewer::backdrop{background:#000c}
-.photo-viewer figure{margin:0}
-.photo-viewer img{display:block;max-width:100%;max-height:78vh;margin:auto}
-.photo-viewer figcaption{font-size:14px;margin-top:10px}
-.photo-viewer button{margin-top:10px;font-size:12px;padding:6px 12px;background:transparent;color:inherit;border:1px solid #f2eee588;cursor:pointer}
-
-/* header sits above the artwork instead of covering it */
-.topbar{position:relative!important;background:#f7f3e6!important}
-.hero{height:calc(100vh - 76px)!important;min-height:680px;background-position:center top!important}
-@media(max-width:650px){.hero{height:calc(92svh - 68px)!important;min-height:640px;background-position:54% top!important}}
-@media(max-width:650px){.hero .hero-mark{position:static;transform:none;width:145px;margin:18px 0 0 auto}.hero .morph-word{height:60px}}
-/* tall screens: show the whole artwork as a band on top, with the text below it */
-@media (max-aspect-ratio:1/1){
-  .hero{height:auto!important;max-height:none;min-height:calc(100svh - 68px)!important;display:block;padding:calc(56.3vw + 8px) 8vw 70px!important;
-    background-color:#f2e9d4!important;background-repeat:no-repeat!important;
-    background-image:linear-gradient(180deg,transparent calc(56.3vw - 45px),#f2e9d4 56.3vw),url("katha-celestial-parchment.webp")!important;
-    background-size:100% 100%,100% auto!important;background-position:center top!important}
-  .hero .hero-title-row{display:block}
-  .hero .hero-mark{position:static;transform:none;margin:4px 0 0 auto;width:145px;min-width:0}
-  .hero .morph-word{height:52px}
-  .hero .hero-summary{margin:12px 0 22px}
 }

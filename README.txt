@@ -1,4 +1,4 @@
-KATHA — Celestial landing page + interactive atlas
+KATHA - Celestial landing page + interactive atlas
 
 Run locally from this folder:
   python3 -m http.server 8000
@@ -11,4 +11,4 @@ reset and scroll-linked story chapters.
 
 The map's geographic data and D3/topojson libraries load from public CDNs, so
 an internet connection is required for the interactive atlas.
-Country/story content in data.js is illustrative sample content.
+data.js holds Katha sessions 1–16 (April 2025 – December 2026).

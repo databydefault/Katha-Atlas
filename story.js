@@ -84,8 +84,11 @@
     stepsEl.innerHTML = '<section class="step on"><div class="inner"><h2>No stories have been added yet.</h2><p>Add sessions in data.js to begin the journey.</p></div></section>';
     return;
   }
-  const countries = [...new Set(S.map(s => s.country))];
-  const themes = [...new Set(S.map(s => s.theme))];
+  const countries = [...new Set(S.flatMap(s => s.places.filter(p => p.isCountry).map(p => p.name)))];
+  const placeNames = [...countries].sort();
+  // Only themes shared by two or more sessions are worth showing or filtering by.
+  const shared = name => S.filter(s => s.theme === name).length > 1;
+  const themes = [...new Set(S.map(s => s.theme))].filter(shared).sort();
   setText("countryCount", String(countries.length).padStart(2,"0"));
   setText("storyCount", String(S.length).padStart(2,"0"));
   setText("sessionCount", String(new Set(S.map(s => s.session || s.date)).size).padStart(2,"0"));
@@ -102,30 +105,45 @@
       <section class="step" data-i="${i}">
         <div class="inner">
           <p class="kicker">SESSION ${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")} · ${esc(s.region || "AROUND THE WORLD")}</p>
-          <h2>${esc(s.flag || "✳")} ${esc(s.country)}:<br><em>${esc(s.title)}</em></h2>
-          <p class="meta">${dateLabel(s.date)} · ${esc(s.theme)}</p>
+          <button type="button" class="session-photo" data-photo="${i}" aria-label="Enlarge photo from session ${i+1}"><img src="${esc(s.photo)}" style="object-position:${esc(s.focus)}" alt="Photo from session ${i+1}: ${esc(s.title)}" loading="lazy"></button>
+          <p class="places"><span class="flags">${esc(s.flag || "✳")}</span> ${esc(s.country)}</p>
+          <h2><em>${esc(s.title)}</em></h2>
+          <p class="meta">${dateLabel(s.date)}${shared(s.theme) ? ` · ${esc(s.theme)}` : ""}</p>
           <p>${esc(s.tale)}</p>
-          <blockquote>“${esc(s.quote)}”</blockquote>
-          <div class="story-byline"><span class="story-avatar">${esc((s.teller || "K").trim().charAt(0).toUpperCase())}</span><div><strong>${esc(s.teller)}</strong><span>${esc(s.embassy)}</span></div></div>
-          <p class="knot">THREAD KNOT ${String(i+1).padStart(2,"0")} · ${esc(s.knot)}</p>
+                    <div class="story-byline"><span class="story-avatar">${esc((s.teller || "K").trim().charAt(0).toUpperCase())}</span><div><strong>${esc(s.teller)}</strong><span>${esc(s.embassy)}</span></div></div>
+          <p class="knot">${esc(s.chair)}</p>
+          ${s.link ? `<p class="scroll"><a href="${esc(s.link)}" target="_blank" rel="noopener">READ THE EVENT REPORT ↗</a></p>` : ""}
         </div>
       </section>`).join("")}
     <section class="step" data-i="${n}"><div class="inner">
       <p class="kicker">THE THREAD SO FAR</p>
-      <h2>${countries.length} countries.<br><em>${n} stories. One world.</em></h2>
+      <h2>${countries.length} countries.<br><em>${n} sessions. One world.</em></h2>
       <p>The next knot is waiting. Bring a story from your country to the circle and help the thread travel further.</p>
-      <p class="scroll"><a href="#join">ADD YOUR STORY ↗</a></p>
     </div></section>`;
   const stepEls = $$(".step", stepsEl);
+
+  // Click any session photo to see it whole.
+  const viewer = $("#photoViewer");
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-photo]");
+    if (!button || !viewer?.showModal) return;
+    const i = Number(button.dataset.photo), s = S[i];
+    const img = $("img", viewer);
+    img.src = s.photo;
+    img.alt = `Photo from session ${i+1}: ${s.title}`;
+    $("figcaption", viewer).textContent = `Session ${i+1} · ${s.title} · ${dateLabel(s.date)}`;
+    viewer.showModal();
+  });
+  viewer?.addEventListener("click", () => viewer.close());
 
   // Session filters and cards.
   const countryFilter = $("#countryFilter"), themeFilter = $("#themeFilter");
   const storyGrid = $("#storyGrid"), resultCount = $("#resultCount"), emptyState = $("#emptyState");
-  countries.forEach(country => countryFilter.add(new Option(country,country)));
+  placeNames.forEach(country => countryFilter.add(new Option(country,country)));
   themes.forEach(themeName => themeFilter.add(new Option(themeName,themeName)));
   const cardMarkup = S.map((s,i) => `
-    <article class="archive-card" data-country="${esc(s.country)}" data-theme="${esc(s.theme)}">
-      <div class="archive-image" style="background-image:linear-gradient(0deg,#10191666,transparent 60%),url('${esc(s.image)}')"></div>
+    <article class="archive-card" data-country="${esc(s.places.map(p => p.name).join("|"))}" data-theme="${esc(s.theme)}">
+            <button type="button" class="archive-image" data-photo="${i}" aria-label="Enlarge photo from session ${i+1}"><img src="${esc(s.photo)}" style="object-position:${esc(s.focus)}" alt="" loading="lazy"></button>
       <div class="archive-body"><span class="archive-meta">${esc(s.flag || "")} ${esc(s.country)} · STORY ${String(i+1).padStart(2,"0")}</span>
       <h3>${esc(s.title)}</h3><p>${esc(s.summary || s.tale)}</p>
       <a href="#journey" data-story-index="${i}">FOLLOW THIS STORY ↗</a></div>
@@ -135,7 +153,7 @@
     const country = countryFilter.value, themeName = themeFilter.value;
     let count = 0;
     $$(".archive-card",storyGrid).forEach(card => {
-      const visible = (country === "all" || card.dataset.country === country) &&
+      const visible = (country === "all" || card.dataset.country.split("|").includes(country)) &&
                       (themeName === "all" || card.dataset.theme === themeName);
       card.hidden = !visible;
       if (visible) count++;
@@ -143,8 +161,20 @@
     resultCount.textContent = `${String(count).padStart(2,"0")} ${count === 1 ? "STORY" : "STORIES"}`;
     emptyState.hidden = count !== 0;
   }
-  countryFilter.addEventListener("change",filterCards);
+  countryFilter.addEventListener("change", () => {
+    // Offer only themes that exist for the chosen country, so a filter never ends in zero stories.
+    const country = countryFilter.value;
+    [...themeFilter.options].forEach(option => {
+      const found = option.value === "all" || S.some(s => s.theme === option.value &&
+        (country === "all" || s.places.some(p => p.name === country)));
+      option.hidden = option.disabled = !found;
+    });
+    if (themeFilter.selectedOptions[0].disabled) themeFilter.value = "all";
+    filterCards();
+  });
   themeFilter.addEventListener("change",filterCards);
+  // Start clean even if the browser remembers an earlier selection.
+  countryFilter.value = themeFilter.value = "all";
   storyGrid.addEventListener("click",event => {
     const link = event.target.closest("[data-story-index]");
     if (link) {
@@ -173,7 +203,8 @@
       const world = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json");
       const features = topojson.feature(world,world.objects.countries).features;
       const byName = new Map(features.map(f => [f.properties.name,f]));
-      const indexByCountry = new Map(S.map((s,i) => [s.mapName || s.country,i]));
+      const mapNames = s => s.places.flatMap(p => p.map);
+      const sessionsFor = name => S.map((s,i) => mapNames(s).includes(name) ? i : -1).filter(i => i >= 0);
       const svg=d3.select(svgEl).attr("viewBox",`0 0 ${VW} ${VH}`).classed("intro",true);
       const projection=d3.geoNaturalEarth1().fitSize([VW,VH],{type:"Sphere"});
       const path=d3.geoPath(projection), group=svg.append("g");
@@ -188,27 +219,36 @@
         .on("keydown",(event,d)=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();selectCountry(d.properties.name,true);}});
       const thread=group.append("path").attr("class","thread");
       const pins=group.append("g").selectAll("g").data(S).join("g").attr("class","pin future");
-      pins.append("circle");pins.append("text").text(d=>d.country);
+      pins.append("circle");pins.append("text").text(d=>d.places[0].name);
       const head=group.append("circle").attr("class","head");
       let transform=[0,0,1],progress=0,current=-2,selectedName="";
       const pointFor=s=>s.lonlat || [0,0];
-      function cameraForFeature(feature,maxScale=7) {
-        const [[x0,y0],[x1,y1]]=path.bounds(feature);
+      // Frame each country by its largest landmass, so overseas territories do not stretch the view.
+      function mainland(feature) {
+        const g=feature.geometry;
+        if(g.type!=="MultiPolygon") return feature;
+        const parts=g.coordinates.map(c=>({type:"Polygon",coordinates:c}));
+        return {type:"Feature",geometry:parts.reduce((a,b)=>d3.geoArea(b)>d3.geoArea(a)?b:a)};
+      }
+      function cameraForFeatures(list,maxScale=7) {
+        const boxes=list.map(f=>path.bounds(mainland(f)));
+        const x0=Math.min(...boxes.map(b=>b[0][0])),y0=Math.min(...boxes.map(b=>b[0][1]));
+        const x1=Math.max(...boxes.map(b=>b[1][0])),y1=Math.max(...boxes.map(b=>b[1][1]));
         const dx=Math.max(12,x1-x0),dy=Math.max(12,y1-y0);
-        const scale=Math.min(maxScale,Math.max(1.6,0.68/Math.max(dx/VW,dy/VH)));
+        const scale=Math.min(maxScale,Math.max(1,0.68/Math.max(dx/VW,dy/VH)));
         return [VW/2-scale*(x0+x1)/2,VH/2-scale*(y0+y1)/2,scale];
       }
       function target(i) {
         if(i<0 || i>=n)return [0,0,1];
-        const s=S[i], feature=byName.get(s.mapName || s.country);
-        return feature ? cameraForFeature(feature,5) : [0,0,1];
+        const list=mapNames(S[i]).map(name=>byName.get(name)).filter(Boolean);
+        return list.length ? cameraForFeatures(list,5) : [0,0,1];
       }
       function draw() {
         const k=transform[2];
         group.attr("transform",`translate(${transform[0]},${transform[1]}) scale(${k})`);
         pins.attr("transform",d=>`translate(${projection(pointFor(d))})`);
         pins.select("circle").attr("r",5/k).attr("stroke-width",1.5/k);
-        pins.select("text").attr("x",9/k).attr("y",4/k).attr("font-size",12/k).attr("stroke-width",3/k);
+        pins.select("text").attr("x",9/k).attr("y",4/k).style("font-size",`${12/k}px`).style("stroke-width",`${3/k}px`);
         const a=clamp(Math.floor(progress),0,n-1),b=Math.min(a+1,n-1),f=progress-a;
         const pts=S.slice(0,a+1).map(pointFor);
         if(b!==a&&f>0)pts.push(d3.geoInterpolate(pointFor(S[a]),pointFor(S[b]))(f));
@@ -224,34 +264,82 @@
           .tween("move",()=>t=>{transform=fromT.map((v,j)=>v+(toT[j]-v)*t);progress=fromP+(toP-fromP)*t;draw();});
       }
       function paintCountryClasses(i=current) {
+        const now=i>=n?S.flatMap(mapNames):i>=0?mapNames(S[i]):[];
+        const seen=new Set(S.slice(0,clamp(i+1,0,n)).flatMap(mapNames));
         land.attr("class",d=>{
-          const j=indexByCountry.get(d.properties.name);
-          return "land"+(j!==undefined&&j<=i?(j===i?" active":" seen"):"")+(d.properties.name===selectedName?" selected":"");
+          const name=d.properties.name;
+          return "land"+(now.includes(name)?" active":seen.has(name)?" seen":"")+(name===selectedName?" selected":"");
         });
       }
       function selectCountry(name,zoom=true) {
         const feature=byName.get(name);
         if(!feature)return;
         selectedName=name;paintCountryClasses();
-        const storyIndex=indexByCountry.get(name);
-        if(hud)hud.innerHTML=storyIndex!==undefined
-          ? `<strong>${esc(name)} · ${S[storyIndex].title}</strong><span>Story available — scroll to its chapter or continue exploring.</span>`
-          : `<strong>${esc(name)}</strong><span>Country selected · stories from this place can be added to the KATHA atlas.</span>`;
-        if(zoom)animateCamera(cameraForFeature(feature,7),progress,1100);
+        const found=sessionsFor(name);
+        if(hud)hud.innerHTML=found.length
+          ? `<strong>${esc(name)} · ${found.length} session${found.length>1?"s":""}</strong><span>${found.map(j=>`<a href="#journey" data-jump="${j}">${j+1}. ${esc(S[j].title)}</a>`).join("<br>")}</span>`
+          : `<strong>${esc(name)}</strong><span>No Katha session from here yet.</span>`;
+        if(zoom)animateCamera(cameraForFeatures([feature],7),progress,1100);
         const input=$("#countrySearch");if(input)input.value=name;
-        if(storyIndex!==undefined && zoom) stepEls[storyIndex+1]?.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"});
-        if(storyIndex!==undefined){
-          $$("#dots button").forEach((b,j)=>b.classList.toggle("on",j===storyIndex));
-        }
       }
+      hud.addEventListener("click",event=>{
+        const link=event.target.closest("[data-jump]");
+        if(!link)return;
+        event.preventDefault();
+        stepEls[Number(link.dataset.jump)+1]?.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"});
+      });
+      // Finale: countries light up in session order, then 3 seconds of small fireworks.
+      const sparks=group.append("g").attr("class","fireworks").attr("aria-hidden","true");
+      const replay=$("#replayFinale");
+      let timers=[],played=false;
+      const later=(fn,ms)=>timers.push(window.setTimeout(fn,ms));
+      function stopFinale() {
+        timers.forEach(window.clearTimeout);timers=[];
+        sparks.selectAll("*").interrupt().remove();
+      }
+      function burst(point,colour) {
+        const xy=projection(point),k=transform[2];
+        const g=sparks.append("g").attr("transform",`translate(${xy}) scale(${1/k})`);
+        d3.range(12).forEach(j=>{
+          const angle=j/12*2*Math.PI,reach=j%2?19:31,x=Math.cos(angle),y=Math.sin(angle);
+          g.append("line").attr("stroke",colour).attr("x1",0).attr("y1",0).attr("x2",0).attr("y2",0)
+            .transition().duration(450).ease(d3.easeCubicOut)
+            .attr("x1",x*reach*.45).attr("y1",y*reach*.45).attr("x2",x*reach).attr("y2",y*reach)
+            .transition().duration(450).ease(d3.easeCubicIn)
+            .attr("x1",x*reach).attr("y1",y*reach+7).attr("x2",x*reach).attr("y2",y*reach+8).style("opacity",0);
+        });
+        later(()=>g.remove(),950);
+      }
+      function finale() {
+        stopFinale();played=true;
+        if(replay)replay.hidden=true;
+        const done=()=>{paintCountryClasses(n);if(replay)replay.hidden=reduceMotion;};
+        if(reduceMotion){done();return;}
+        land.classed("active seen",false);
+        const lit=new Set();
+        S.forEach((s,i)=>later(()=>{
+          mapNames(s).forEach(name=>lit.add(name));
+          land.classed("active",d=>lit.has(d.properties.name));
+        },i*95));
+        const places=[...new Map(S.flatMap(s=>s.places).map(p=>[p.name,p])).values()];
+        // Step through the list in jumps of 5 so neighbouring countries do not burst together.
+        const order=places.map((_,i)=>places[(i*5)%places.length]);
+        const start=S.length*95;
+        order.forEach((p,i)=>later(()=>burst(p.lonlat,i%2?"#45657d":"#d99a35"),start+i*(2100/(order.length-1))));
+        later(done,start+3000);
+      }
+      replay?.addEventListener("click",()=>{selectedName="";animateCamera([0,0,1],progress,500);later(finale,520);});
+
       go = i => {
-        if(i===current)return;current=i;selectedName=i>=0&&i<n?(S[i].mapName||S[i].country):"";
+        if(i===current)return;current=i;selectedName="";
+        stopFinale();if(replay)replay.hidden=!(i===n&&played&&!reduceMotion);
         animateCamera(target(i),clamp(i,0,n-1),1450);
         svg.classed("intro",i<0);paintCountryClasses(i);
-        pins.classed("future",(d,j)=>j>i);
+        pins.classed("future",(d,j)=>j>i).classed("current",(d,j)=>j===i);
         const visited=S.slice(0,clamp(i+1,0,n));
         if(hud)hud.innerHTML=i<0?`<strong>The known world awaits.</strong><span>Hover over a country, or select one to explore.</span>`:
-          `<strong>${i<n?`${esc(S[i].country)} · story ${i+1} of ${n}`:"The thread so far"}</strong><span>${visited.map(s=>esc(s.knot)).join(" · ")}</span>`;
+          `<strong>${i<n?`${esc(S[i].country)} · session ${i+1} of ${n}`:"The thread so far"}</strong><span>${i<n?esc(S[i].title):`${n} sessions · ${countries.length} countries · one circle`}</span>`;
+        if(i===n&&!played){replay.hidden=true;later(finale,1500);}
         setText("mapCounter",`${String(clamp(i+1,0,n)).padStart(2,"0")} / ${String(n).padStart(2,"0")}`);
         $$("#dots button").forEach((button,j)=>button.classList.toggle("on",j===i));
       };
@@ -273,7 +361,7 @@
       $("#zoomIn")?.addEventListener("click",()=>zoomAtCenter(Math.min(10,transform[2]*1.25)));
       $("#zoomOut")?.addEventListener("click",()=>zoomAtCenter(Math.max(1,transform[2]/1.25)));
       $("#zoomReset")?.addEventListener("click",()=>{selectedName="";$("#countrySearch").value="";animateCamera([0,0,1],progress,500);paintCountryClasses();});
-      dots.innerHTML=S.map((s,i)=>`<button type="button" aria-label="Jump to ${esc(s.country)}" title="${esc(s.country)}"></button>`).join("");
+      dots.innerHTML=S.map((s,i)=>`<button type="button" aria-label="Jump to session ${i+1}: ${esc(s.country)}" title="${i+1}. ${esc(s.country)}"></button>`).join("");
       $$("#dots button").forEach((button,i)=>button.addEventListener("click",()=>stepEls[i+1]?.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"})));
       draw();go(-1);
     } catch(error) {

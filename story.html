@@ -17,10 +17,11 @@
 
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Katha home">
-      <span class="brand-symbol">✳</span>
+      <span class="brand-symbol">✱</span>
       <span class="brand-word">KATHA</span>
       <span class="brand-dev" lang="hi">कथा</span>
     </a>
+    <a class="org-logo" href="https://indiafoundation.in" target="_blank" rel="noopener"><img src="if-logo.webp" alt="India Foundation" width="278" height="273"></a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#journey">THE JOURNEY</a>
       <a href="#stories">STORIES</a>
@@ -59,9 +60,9 @@
         <p>Katha brings together folklore shared by members of the international community. Each gathering adds another voice, another place and another thread to a growing story of cultural connection.</p>
       </div>
       <div class="intro-stats">
-        <div><strong id="countryCount">16</strong><span>COUNTRIES</span></div>
-        <div><strong id="storyCount">16</strong><span>STORIES</span></div>
+        <div><strong id="countryCount">16</strong><span>CULTURES</span></div>
         <div><strong id="sessionCount">16</strong><span>GATHERINGS</span></div>
+        <div><strong id="storyCount">16</strong><span>STORYTELLERS</span></div>
       </div>
     </section>
 
@@ -74,19 +75,9 @@
       </div>
 
       <div class="story-map-layout">
+        <div class="map-column">
         <aside class="map-stage" aria-label="Interactive world map showing the story route">
           <div class="map-topline"><span>THE KNOWN WORLD · INTERACTIVE ATLAS</span><span id="mapCounter">00 / 16</span></div>
-          <div class="map-tools" aria-label="Map controls">
-            <label class="sr-only" for="countrySearch">Find a country</label>
-            <input id="countrySearch" type="search" list="countryOptions" placeholder="Find a country…" autocomplete="off">
-            <datalist id="countryOptions"></datalist>
-            <button type="button" id="countryFind">FIND</button>
-            <span class="map-zoom-controls" aria-label="Map zoom">
-              <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
-              <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
-              <button type="button" id="zoomReset">RESET</button>
-            </span>
-          </div>
           <svg id="map" viewBox="0 0 960 540" role="img" aria-label="World map with the journey between participating countries"></svg>
           <div class="map-hud" id="hud" aria-live="polite"><strong>The known world awaits.</strong><span>Hover over a country, or select one to explore.</span></div>
           <div class="map-tooltip" id="mapTooltip" role="status" aria-live="polite"></div>
@@ -94,6 +85,12 @@
           <button type="button" class="replay-finale" id="replayFinale" hidden>↻ REPLAY</button>
           <div class="map-legend"><span><i class="legend-seen"></i> VISITED</span><span><i class="legend-active"></i> CURRENT STORY</span></div>
         </aside>
+        <div class="map-zoom" role="group" aria-label="Map zoom">
+          <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+          <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+          <button type="button" id="zoomReset">RESET</button>
+        </div>
+        </div>
 
         <div class="story-steps" id="steps"></div>
       </div>
@@ -123,12 +120,14 @@
       <div class="join-kicker">04 · THE NEXT KNOT</div>
       <div class="join-main"><p class="eyebrow">THE THREAD IS STILL GROWING</p><h2>What story<br>will <em>you bring?</em></h2></div>
       <div class="join-side"><p>Folklore lives when it is shared. Bring a story from your country, your family or your own memory to the next gathering.</p></div>
-      <footer><a href="#top" class="footer-brand">✳ KATHA</a><span>STORIES HAVE NO BORDERS.</span><span>© KATHA · 2026</span></footer>
+      <footer><a href="#top" class="footer-brand">✱ KATHA</a><span>STORIES HAVE NO BORDERS.</span><span>INDIA BOUNDARY: <a href="https://github.com/datameet/maps">DATAMEET</a>, CC BY 4.0</span><span>© KATHA · 2026</span></footer>
     </section>
   </main>
 
   <dialog class="photo-viewer" id="photoViewer" aria-label="Session photo">
     <figure><img alt=""><figcaption></figcaption></figure>
+    <button type="button" data-step="-1">‹ PREVIOUS</button>
+    <button type="button" data-step="1">NEXT ›</button>
     <button type="button">CLOSE ✕</button>
   </dialog>
 
@@ -136,5 +135,6 @@
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
   <script src="data.js"></script>
   <script src="story.js"></script>
+  <script src="upcoming.js"></script>
 </body>
 </html>

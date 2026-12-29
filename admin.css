@@ -1,0 +1,17 @@
+body{margin:0;background:#f2e9d4;color:#203f57;font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px 60px}
+fieldset{border:1px solid #203f5755;border-radius:8px;margin:0 0 18px;background:#fbf8ee}
+fieldset:disabled{opacity:.45}
+legend{font-weight:700;padding:0 6px}
+label{display:block;margin:12px 0;font-weight:600}
+input,select,textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px;font:inherit;border:1px solid #203f5766;border-radius:5px;background:#fff;color:inherit}
+.row{display:flex;gap:10px;align-items:end}.row>*{flex:1}.row button{flex:0 0 auto}
+button{padding:10px 18px;font:inherit;border:0;border-radius:5px;background:#16303f;color:#fff;cursor:pointer}
+.hint{font-weight:400;font-size:13px;color:#4a5d67}
+.number{font-size:20px;font-weight:700;color:#865411}
+#chosen{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+#chosen button{background:#e7dcc0;color:#203f57;padding:5px 10px}
+#preview{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+#status{font-weight:700;white-space:pre-line}
+[hidden]{display:none!important}
+input[type=checkbox]{display:inline;width:auto;margin-right:8px}

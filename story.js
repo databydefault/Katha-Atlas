@@ -90,7 +90,7 @@
   const shared = name => S.filter(s => s.theme === name).length > 1;
   const themes = [...new Set(S.map(s => s.theme))].filter(shared).sort();
   setText("countryCount", String(countries.length).padStart(2,"0"));
-  setText("storyCount", String(S.length).padStart(2,"0"));
+  setText("storyCount", String(new Set(S.map(s => s.teller).filter(Boolean)).size).padStart(2,"0"));
   setText("sessionCount", String(new Set(S.map(s => s.session || s.date)).size).padStart(2,"0"));
   setText("mapCounter", `00 / ${String(n).padStart(2,"0")}`);
 
@@ -105,14 +105,14 @@
       <section class="step" data-i="${i}">
         <div class="inner">
           <p class="kicker">SESSION ${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")} · ${esc(s.region || "AROUND THE WORLD")}</p>
-          <button type="button" class="session-photo" data-photo="${i}" aria-label="Enlarge photo from session ${i+1}"><img src="${esc(s.photo)}" style="object-position:${esc(s.focus)}" alt="Photo from session ${i+1}: ${esc(s.title)}" loading="lazy"></button>
-          <p class="places"><span class="flags">${esc(s.flag || "✳")}</span> ${esc(s.country)}</p>
+          ${s.photo ? `<button type="button" class="session-photo" data-photo="${i}" aria-label="Enlarge photo from session ${i+1}"><img src="${esc(s.photo)}" style="object-position:${esc(s.focus)}" alt="Photo from session ${i+1}: ${esc(s.title)}" loading="lazy"></button>` : ""}
+          <p class="places"><span class="flags">${esc(s.flag || "✱")}</span> ${esc(s.country)}</p>
           <h2><em>${esc(s.title)}</em></h2>
           <p class="meta">${dateLabel(s.date)}${shared(s.theme) ? ` · ${esc(s.theme)}` : ""}</p>
           <p>${esc(s.tale)}</p>
-                    <div class="story-byline"><span class="story-avatar">${esc((s.teller || "K").trim().charAt(0).toUpperCase())}</span><div><strong>${esc(s.teller)}</strong><span>${esc(s.embassy)}</span></div></div>
+          ${s.teller ? `<div class="story-byline"><span class="story-avatar">${esc((s.teller || "K").trim().charAt(0).toUpperCase())}</span><div><strong>${esc(s.teller)}</strong><span>${esc(s.embassy)}</span></div></div>` : ""}
           <p class="knot">${esc(s.chair)}</p>
-          ${s.link ? `<p class="scroll"><a href="${esc(s.link)}" target="_blank" rel="noopener">READ THE EVENT REPORT ↗</a></p>` : ""}
+          ${s.link ? `<p class="scroll"><a href="${esc(s.link)}" target="_blank" rel="noopener">READ THE EVENT REPORT →</a></p>` : ""}
         </div>
       </section>`).join("")}
     <section class="step" data-i="${n}"><div class="inner">
@@ -129,12 +129,44 @@
     if (!button || !viewer?.showModal) return;
     const i = Number(button.dataset.photo), s = S[i];
     const img = $("img", viewer);
-    img.src = s.photo;
-    img.alt = `Photo from session ${i+1}: ${s.title}`;
-    $("figcaption", viewer).textContent = `Session ${i+1} · ${s.title} · ${dateLabel(s.date)}`;
+    const list = photosOf(s);
+    let at = Math.max(0, list.indexOf($("img", button)?.getAttribute("src")));
+    const show = step => {
+      at = (at + step + list.length) % list.length;
+      img.src = list[at];
+      img.alt = `Photo ${at+1} from session ${i+1}: ${s.title}`;
+      $("figcaption", viewer).textContent = `Session ${i+1} · ${s.title} · ${dateLabel(s.date)}${list.length > 1 ? ` · ${at+1} of ${list.length}` : ""}`;
+    };
+    viewer.step = show;
+    $$("[data-step]", viewer).forEach(b => b.hidden = list.length < 2);
+    show(0);
     viewer.showModal();
   });
-  viewer?.addEventListener("click", () => viewer.close());
+  viewer?.addEventListener("click", event => {
+    const step = event.target.closest("[data-step]");
+    if (step) viewer.step(Number(step.dataset.step)); else viewer.close();
+  });
+  viewer?.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight") viewer.step(1);
+    if (event.key === "ArrowLeft") viewer.step(-1);
+  });
+
+  // Galleries: sessions with several photos move on every 2.5 seconds while on screen.
+  function photosOf(s) { return s.photos?.length ? s.photos : s.photo ? [s.photo] : []; }
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.setInterval(() => {
+    if (document.hidden || viewer?.open) return;
+    $$(".session-photo[data-photo], .archive-image[data-photo]").forEach(button => {
+      const list = photosOf(S[Number(button.dataset.photo)]);
+      const box = button.getBoundingClientRect();
+      if (list.length < 2 || box.bottom < 0 || box.top > window.innerHeight || button.matches(":hover")) return;
+      const img = $("img", button);
+      const src = list[(list.indexOf(img.getAttribute("src")) + 1) % list.length];
+      // Load first, then swap, so the frame never flashes empty.
+      const next = new Image();
+      next.onload = () => { img.style.objectPosition = S[Number(button.dataset.photo)].photoFocus?.[src] || S[Number(button.dataset.photo)].focus || ""; img.src = src; img.animate?.([{opacity:.25},{opacity:1}], 400); };
+      next.src = src;
+    });
+  }, 2500);
 
   // Session filters and cards.
   const countryFilter = $("#countryFilter"), themeFilter = $("#themeFilter");
@@ -143,10 +175,10 @@
   themes.forEach(themeName => themeFilter.add(new Option(themeName,themeName)));
   const cardMarkup = S.map((s,i) => `
     <article class="archive-card" data-country="${esc(s.places.map(p => p.name).join("|"))}" data-theme="${esc(s.theme)}">
-            <button type="button" class="archive-image" data-photo="${i}" aria-label="Enlarge photo from session ${i+1}"><img src="${esc(s.photo)}" style="object-position:${esc(s.focus)}" alt="" loading="lazy"></button>
+            ${s.photo ? `<button type="button" class="archive-image" data-photo="${i}" aria-label="Enlarge photo from session ${i+1}"><img src="${esc(s.photo)}" style="object-position:${esc(s.focus)}" alt="" loading="lazy"></button>` : ""}
       <div class="archive-body"><span class="archive-meta">${esc(s.flag || "")} ${esc(s.country)} · STORY ${String(i+1).padStart(2,"0")}</span>
       <h3>${esc(s.title)}</h3><p>${esc(s.summary || s.tale)}</p>
-      <a href="#journey" data-story-index="${i}">FOLLOW THIS STORY ↗</a></div>
+      <a href="#journey" data-story-index="${i}">FOLLOW THIS STORY →</a></div>
     </article>`).join("");
   storyGrid.innerHTML = cardMarkup;
   function filterCards() {
@@ -200,7 +232,7 @@
       return;
     }
     try {
-      const world = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json");
+      const world = await d3.json("countries.json");
       const features = topojson.feature(world,world.objects.countries).features;
       const byName = new Map(features.map(f => [f.properties.name,f]));
       const mapNames = s => s.places.flatMap(p => p.map);
@@ -250,10 +282,12 @@
         pins.select("circle").attr("r",5/k).attr("stroke-width",1.5/k);
         pins.select("text").attr("x",9/k).attr("y",4/k).style("font-size",`${12/k}px`).style("stroke-width",`${3/k}px`);
         const a=clamp(Math.floor(progress),0,n-1),b=Math.min(a+1,n-1),f=progress-a;
-        const pts=S.slice(0,a+1).map(pointFor);
-        if(b!==a&&f>0)pts.push(d3.geoInterpolate(pointFor(S[a]),pointFor(S[b]))(f));
+        const stops=S.slice(0,a+1).map(pointFor);
+        if(b!==a&&f>0){const u=pointFor(S[a]),v=pointFor(S[b]);stops.push([u[0]+(v[0]-u[0])*f,u[1]+(v[1]-u[1])*f]);}
+        const pts=stops.length?[stops[0]]:[];
+        stops.slice(1).forEach((v,j)=>{const u=stops[j];for(let t=1;t<=24;t++)pts.push([u[0]+(v[0]-u[0])*t/24,u[1]+(v[1]-u[1])*t/24]);});
         thread.attr("d",pts.length>1?path({type:"LineString",coordinates:pts}):null)
-          .attr("stroke-width",2.2/k).attr("stroke-dasharray",`${7/k} ${6/k}`);
+          .style("stroke-width",`${2.2/k}px`).style("stroke-dasharray",`${7/k}px ${6/k}px`);
         const p=pts[pts.length-1] || pointFor(S[0]);
         head.attr("transform",`translate(${projection(p)})`).attr("r",7/k).attr("stroke-width",2/k);
       }
@@ -280,7 +314,6 @@
           ? `<strong>${esc(name)} · ${found.length} session${found.length>1?"s":""}</strong><span>${found.map(j=>`<a href="#journey" data-jump="${j}">${j+1}. ${esc(S[j].title)}</a>`).join("<br>")}</span>`
           : `<strong>${esc(name)}</strong><span>No Katha session from here yet.</span>`;
         if(zoom)animateCamera(cameraForFeatures([feature],7),progress,1100);
-        const input=$("#countrySearch");if(input)input.value=name;
       }
       hud.addEventListener("click",event=>{
         const link=event.target.closest("[data-jump]");
@@ -323,7 +356,8 @@
         },i*95));
         const places=[...new Map(S.flatMap(s=>s.places).map(p=>[p.name,p])).values()];
         // Step through the list in jumps of 5 so neighbouring countries do not burst together.
-        const order=places.map((_,i)=>places[(i*5)%places.length]);
+        const step=[5,7,11,13].find(k=>places.length%k)||1;
+        const order=places.map((_,i)=>places[(i*step)%places.length]);
         const start=S.length*95;
         order.forEach((p,i)=>later(()=>burst(p.lonlat,i%2?"#45657d":"#d99a35"),start+i*(2100/(order.length-1))));
         later(done,start+3000);
@@ -343,24 +377,13 @@
         setText("mapCounter",`${String(clamp(i+1,0,n)).padStart(2,"0")} / ${String(n).padStart(2,"0")}`);
         $$("#dots button").forEach((button,j)=>button.classList.toggle("on",j===i));
       };
-      const options=$("#countryOptions");
-      if(options)options.innerHTML=features.map(f=>`<option value="${esc(f.properties.name)}"></option>`).join("");
-      const findCountry=()=>{
-        const value=$("#countrySearch")?.value.trim().toLowerCase();
-        if(!value)return;
-        const match=features.find(f=>f.properties.name.toLowerCase()===value)||features.find(f=>f.properties.name.toLowerCase().includes(value));
-        if(match)selectCountry(match.properties.name,true);
-        else if(hud)hud.innerHTML=`<strong>No country found</strong><span>Try another spelling.</span>`;
-      };
-      $("#countryFind")?.addEventListener("click",findCountry);
-      $("#countrySearch")?.addEventListener("keydown",e=>{if(e.key==="Enter")findCountry();});
       function zoomAtCenter(nextScale) {
         const ratio=nextScale/transform[2];
         animateCamera([VW/2-(VW/2-transform[0])*ratio,VH/2-(VH/2-transform[1])*ratio,nextScale],progress,350);
       }
       $("#zoomIn")?.addEventListener("click",()=>zoomAtCenter(Math.min(10,transform[2]*1.25)));
       $("#zoomOut")?.addEventListener("click",()=>zoomAtCenter(Math.max(1,transform[2]/1.25)));
-      $("#zoomReset")?.addEventListener("click",()=>{selectedName="";$("#countrySearch").value="";animateCamera([0,0,1],progress,500);paintCountryClasses();});
+      $("#zoomReset")?.addEventListener("click",()=>{selectedName="";animateCamera([0,0,1],progress,500);paintCountryClasses();});
       dots.innerHTML=S.map((s,i)=>`<button type="button" aria-label="Jump to session ${i+1}: ${esc(s.country)}" title="${i+1}. ${esc(s.country)}"></button>`).join("");
       $$("#dots button").forEach((button,i)=>button.addEventListener("click",()=>stepEls[i+1]?.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"})));
       draw();go(-1);

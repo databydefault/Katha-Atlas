@@ -12,3 +12,10 @@ reset and scroll-linked story chapters.
 The map's geographic data and D3/topojson libraries load from public CDNs, so
 an internet connection is required for the interactive atlas.
 data.js holds Katha sessions 1–16 (April 2025 – December 2026).
+
+Map data (countries.json): Natural Earth (public domain) for other countries. India's boundary is
+by the DataMeet India community (https://github.com/datameet/maps), CC BY 4.0, simplified.
+
+Adding sessions: open admin.html on the website (it is not linked from any public page).
+You need a GitHub fine-grained token: github.com/settings/personal-access-tokens/new
+Repository access: only Katha-Atlas. Permissions: Contents, Read and write. Set an expiry date.

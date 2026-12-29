@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>Katha editor</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main>
+  <h1>Katha editor</h1>
+  <form id="form" autocomplete="off">
+    <fieldset>
+      <legend>1. Sign in</legend>
+      <label>GitHub access token<input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+      <p class="hint">A fine-grained token for the Katha-Atlas repository only, with Contents: Read and write. It is kept only until you close this tab. Never share it.</p>
+      <button type="button" id="connect">Connect</button>
+    </fieldset>
+    <fieldset id="work" disabled>
+      <legend>2. What do you want to do?</legend>
+      <label>Action<select id="mode">
+        <option value="announce">Announce an upcoming session (countdown)</option>
+        <option value="publish">Publish a session that has happened</option>
+        <option value="edit">Edit a published session</option>
+        <option value="clear">Remove the upcoming announcement</option>
+      </select></label>
+      <label id="pickRow" hidden>Session to edit<select id="pick"></select></label>
+      <div id="fields">
+        <p class="number" id="number"></p>
+        <label>Title *<input id="title" maxlength="140"></label>
+        <div class="row"><label>Date *<input id="date" type="date"></label><label>Start time (IST)<input id="time" type="time" value="17:00"></label></div>
+        <label>Countries * <span class="hint">type a name, then press Add</span>
+          <span class="row"><input id="country" list="countries"><button type="button" id="add">Add</button></span></label>
+        <datalist id="countries"></datalist>
+        <ul id="chosen"></ul>
+        <label>Speaker<input id="teller"></label>
+        <div id="held">
+          <label>Speaker's role<input id="embassy"></label>
+          <label>Chair line<input id="chair" placeholder="Chair: ..."></label>
+          <div class="row"><label>Region label<input id="region" placeholder="SOUTH ASIA"></label><label>Theme<input id="theme" list="themes"></label></div>
+          <datalist id="themes"></datalist>
+          <label>About the session *<textarea id="tale" rows="5"></textarea></label>
+          <label>One-line summary <span class="hint">left empty: the first sentence is used</span><input id="summary"></label>
+          <label>Event report link (https)<input id="link" type="url"></label>
+          <label>Photos <span class="hint">you can choose several; the first becomes the cover</span><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+          <label><input id="replace" type="checkbox"> Replace the existing photos instead of adding to them</label>
+          <label>Photo crop: top to bottom <input id="focus" type="range" min="0" max="100" value="50"></label>
+          <img id="preview" alt="Photo preview" hidden>
+        </div>
+      </div>
+      <button type="submit" id="send">Publish to website</button>
+    </fieldset>
+    <p id="status" role="status"></p>
+  </form>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

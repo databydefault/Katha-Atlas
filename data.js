@@ -32,7 +32,13 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Dr. Swapan Dasgupta. Introductory remarks: Mr. Apurv Mishra",
     "link": "",
     "photo": "photos/session-01.webp",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "photos": [
+      "photos/session-01.webp",
+      "photos/session-01-2.webp",
+      "photos/session-01-3.webp",
+      "photos/session-01-4.webp"
+    ]
   },
   {
     "country": "India",
@@ -66,7 +72,12 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Maj. Gen. Dhruv Katoch",
     "link": "https://indiafoundation.in/event-reports/katha-session-two-with-ms-deepa-kiran/",
     "photo": "photos/session-02.webp",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "photos": [
+      "photos/session-02.webp",
+      "photos/session-02-2.webp",
+      "photos/session-02-3.webp"
+    ]
   },
   {
     "country": "India · Australia",
@@ -111,7 +122,11 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Dr. Swapan Dasgupta",
     "link": "https://indiafoundation.in/event-reports/katha-session-3-with-mr-nitin-kushalappa-mr-orson-passi/",
     "photo": "photos/session-03.webp",
-    "focus": "50% 45%"
+    "focus": "50% 45%",
+    "photos": [
+      "photos/session-03.webp",
+      "photos/session-03-2.webp"
+    ]
   },
   {
     "country": "Norway",
@@ -145,7 +160,15 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Maj. Gen. Dhruv Katoch",
     "link": "https://indiafoundation.in/event-reports/katha-session-4-with-mr-johan-bjerkem/",
     "photo": "photos/session-04.webp",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "photos": [
+      "photos/session-04.webp",
+      "photos/session-04-2.webp",
+      "photos/session-04-3.webp"
+    ],
+    "photoFocus": {
+      "photos/session-04-3.webp": "50% 87%"
+    }
   },
   {
     "country": "Italy",
@@ -179,7 +202,12 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Captain Alok Bansal",
     "link": "https://indiafoundation.in/event-reports/katha-session-5-with-mr-lorenzo-parrulli/",
     "photo": "photos/session-05.webp",
-    "focus": "50% 55%"
+    "focus": "50% 55%",
+    "photos": [
+      "photos/session-05.webp",
+      "photos/session-05-2.webp",
+      "photos/session-05-3.webp"
+    ]
   },
   {
     "country": "Japan · Inuit (Arctic) · Philippines · India",
@@ -247,7 +275,14 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Captain Alok Bansal",
     "link": "https://indiafoundation.in/event-reports/the-sixth-session-of-katha-the-folklore-circle/",
     "photo": "photos/session-06.webp",
-    "focus": "50% 60%"
+    "focus": "50% 60%",
+    "photos": [
+      "photos/session-06.webp",
+      "photos/session-06-2.webp",
+      "photos/session-06-3.webp",
+      "photos/session-06-4.webp",
+      "photos/session-06-5.webp"
+    ]
   },
   {
     "country": "Russia",
@@ -281,7 +316,18 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Maj. Gen. Dhruv Katoch",
     "link": "https://indiafoundation.in/event-reports/katha-session-7-pushkin-cockerels-and-antelopes-russian-fairytales-and-folklore/",
     "photo": "photos/session-07.webp",
-    "focus": "50% 70%"
+    "focus": "50% 70%",
+    "photos": [
+      "photos/session-07.webp",
+      "photos/session-07-2.webp",
+      "photos/session-07-3.webp",
+      "photos/session-07-4.webp",
+      "photos/session-07-5.webp",
+      "photos/session-07-6.webp"
+    ],
+    "photoFocus": {
+      "photos/session-07-2.webp": "50% 66%"
+    }
   },
   {
     "country": "South Korea · India",
@@ -326,7 +372,17 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Mr. Côme Carpentier",
     "link": "https://indiafoundation.in/event-reports/katha-session-on-a-walk-through-the-national-museum-with-korean-and-indian-stories/",
     "photo": "photos/session-08.webp",
-    "focus": "50% 44%"
+    "focus": "50% 44%",
+    "photos": [
+      "photos/session-08.webp",
+      "photos/session-08-2.webp",
+      "photos/session-08-3.webp",
+      "photos/session-08-4.webp"
+    ],
+    "photoFocus": {
+      "photos/session-08-2.webp": "50% 50%",
+      "photos/session-08-3.webp": "50% 50%"
+    }
   },
   {
     "country": "Japan",
@@ -360,7 +416,24 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Mr. Côme Carpentier",
     "link": "https://indiafoundation.in/event-reports/9th-katha-session-rakugo-the-art-of-japanese-comic-storytelling/",
     "photo": "photos/session-09.webp",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "photos": [
+      "photos/session-09.webp",
+      "photos/session-09-2.webp",
+      "photos/session-09-3.webp",
+      "photos/session-09-4.webp",
+      "photos/session-09-5.webp",
+      "photos/session-09-6.webp",
+      "photos/session-09-7.webp",
+      "photos/session-09-8.webp",
+      "photos/session-09-9.webp"
+    ],
+    "photoFocus": {
+      "photos/session-09-4.webp": "50% 30%",
+      "photos/session-09-6.webp": "50% 44%",
+      "photos/session-09-7.webp": "50% 60%",
+      "photos/session-09-8.webp": "50% 50%"
+    }
   },
   {
     "country": "Thailand",
@@ -439,7 +512,20 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Mr. Côme Carpentier",
     "link": "https://indiafoundation.in/event-reports/11th-katha-session-pirate-gods-of-the-caribbean/",
     "photo": "photos/session-11.webp",
-    "focus": "50% 65%"
+    "focus": "50% 65%",
+    "photos": [
+      "photos/session-11.webp",
+      "photos/session-11-2.webp",
+      "photos/session-11-3.webp",
+      "photos/session-11-4.webp",
+      "photos/session-11-5.webp"
+    ],
+    "photoFocus": {
+      "photos/session-11-2.webp": "50% 64%",
+      "photos/session-11-3.webp": "50% 58%",
+      "photos/session-11-4.webp": "50% 70%",
+      "photos/session-11-5.webp": "50% 66%"
+    }
   },
   {
     "country": "Chile",
@@ -473,7 +559,12 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Amb. Amarendra Khatua",
     "link": "https://indiafoundation.in/event-reports/12th-session-india-foundation-successfully-completed-one-year-of-its-katha-session-series/",
     "photo": "photos/session-12.webp",
-    "focus": "50% 86%"
+    "focus": "50% 86%",
+    "photos": [
+      "photos/session-12.webp",
+      "photos/session-12-2.webp",
+      "photos/session-12-3.webp"
+    ]
   },
   {
     "country": "Germany",
@@ -507,7 +598,11 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Dr. Ram Madhav. Moderator: Mr. Apurv Mishra",
     "link": "https://indiafoundation.in/event-reports/13th-edition-of-katha/",
     "photo": "photos/session-13.webp",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "photos": [
+      "photos/session-13.webp",
+      "photos/session-13-2.webp"
+    ]
   },
   {
     "country": "France",
@@ -541,7 +636,12 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Maj. Gen. Dhruv Katoch",
     "link": "https://indiafoundation.in/event-reports/french-tales-and-legends/",
     "photo": "photos/session-14.webp",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "photos": [
+      "photos/session-14.webp",
+      "photos/session-14-2.webp",
+      "photos/session-14-3.webp"
+    ]
   },
   {
     "country": "Brazil",
@@ -575,7 +675,18 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Mr. Côme Carpentier",
     "link": "",
     "photo": "photos/session-15.webp",
-    "focus": "50% 55%"
+    "focus": "50% 55%",
+    "photos": [
+      "photos/session-15.webp",
+      "photos/session-15-2.webp",
+      "photos/session-15-3.webp",
+      "photos/session-15-4.webp",
+      "photos/session-15-5.webp"
+    ],
+    "photoFocus": {
+      "photos/session-15-2.webp": "50% 44%",
+      "photos/session-15-5.webp": "50% 36%"
+    }
   },
   {
     "country": "Iceland",
@@ -609,6 +720,12 @@ window.KATHA_SESSIONS = [
     "chair": "Chair: Mr. Côme Carpentier",
     "link": "",
     "photo": "photos/session-16.webp",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "photos": [
+      "photos/session-16.webp",
+      "photos/session-16-2.webp",
+      "photos/session-16-3.webp",
+      "photos/session-16-4.webp"
+    ]
   }
 ];

@@ -328,3 +328,29 @@ html body .hero{
   .hero .morph-word{height:52px}
   .hero .hero-summary{margin:12px 0 22px}
 }
+/* larger flag and country line */
+.journey-section .step .places{font-size:24px!important}
+.journey-section .step .places .flags{font-size:34px}
+/* upcoming session ticker and pop-up */
+.up-ticker{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;gap:12px;align-items:center;max-width:94vw;padding:10px 18px;border:1px solid #d99a35;border-radius:30px;background:#16303f;color:#f7f3e6;font-size:13px;cursor:pointer;white-space:nowrap}
+.up-ticker span:first-child{color:#e8b75c;font-size:11px;letter-spacing:.15em}
+.up-ticker span:nth-child(2){overflow:hidden;text-overflow:ellipsis;min-width:0}
+.up-popup{border:2px solid #d99a35;border-radius:8px;padding:30px;max-width:min(440px,90vw);background:#f7f3e6;color:#203f57;text-align:center}
+.up-popup::backdrop{background:#000a}
+.up-popup h2{font-size:30px;margin:8px 0}
+.up-popup .up-kicker{color:#865411;letter-spacing:.2em;font-size:12px}
+.up-popup .up-clock{font-size:26px;font-variant-numeric:tabular-nums;margin:18px 0}
+.up-popup button{padding:8px 18px;border:1px solid #203f57;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:650px){.up-ticker{font-size:12px;gap:8px;padding:9px 12px}.up-ticker span:first-child{display:none}}
+
+/* map controls live under the map, so nothing covers it */
+.map-column{position:sticky;top:50px;align-self:start;min-width:0}
+.map-column .map-stage{position:relative!important;top:0!important}
+.map-zoom{display:flex;justify-content:flex-end;gap:6px;padding:8px 0}
+.map-zoom button{height:34px;min-width:38px;padding:0 12px;border:1px solid #8da2ad;background:#f8f5ea;color:#36566d;font:11px "DM Mono",monospace;cursor:pointer}
+@media(max-width:900px){.map-column{top:0;z-index:5;background:#f2ead7}.map-zoom{padding:5px 0}.map-zoom button{height:30px}}
+/* India Foundation logo */
+.org-logo{display:flex;align-items:center;margin-left:14px;margin-right:auto;padding-left:14px;border-left:1px solid #203f5744}
+.org-logo img{height:48px;width:auto}
+@media(max-width:650px){.org-logo{margin-left:8px;padding-left:8px}.org-logo img{height:40px}}
+@media(max-width:650px){.intro-stats{column-gap:22px}}

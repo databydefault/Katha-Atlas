@@ -155,7 +155,7 @@
   function photosOf(s) { return s.photos?.length ? s.photos : s.photo ? [s.photo] : []; }
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.setInterval(() => {
     if (document.hidden || viewer?.open) return;
-    $$(".session-photo[data-photo], .archive-image[data-photo]").forEach(button => {
+    $$(".session-photo[data-photo]").forEach(button => {
       const list = photosOf(S[Number(button.dataset.photo)]);
       const box = button.getBoundingClientRect();
       if (list.length < 2 || box.bottom < 0 || box.top > window.innerHeight || button.matches(":hover")) return;
